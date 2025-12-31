@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Inventory System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        ul {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📦 Product Inventory System</h2>
+
+<input type="text" id="productName" placeholder="Enter product name">
+<br>
+
+<button onclick="addProduct()">Add Product</button>
+<button onclick="removeProduct()">Remove Product</button>
+
+<h3>📋 Current Inventory:</h3>
+<ul id="inventory"></ul>
+
+<script>
+    let products = ["Laptop", "Mobile", "Headphones"]; // Inventory array
+
+    function addProduct() {
+        let product = document.getElementById("productName").value.trim();
+
+        if (product === "") {
+            alert("Please enter a product name");
+            return;
+        }
+
+        products.push(product);
+        document.getElementById("productName").value = "";
+        displayInventory();
+    }
+
+    function removeProduct() {
+        let product = document.getElementById("productName").value.trim();
+        let index = products.indexOf(product);
+
+        if (index === -1) {
+            alert("Product not found");
+            return;
+        }
+
+        products.splice(index, 1);
+        document.getElementById("productName").value = "";
+        displayInventory();
+    }
+
+    function displayInventory() {
+        let list = document.getElementById("inventory");
+        list.innerHTML = "";
+
+        products.forEach(function(item) {
+            let li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        });
+    }
+
+    // Display inventory on page load
+    displayInventory();
+</script>
+
+</body>
+</html>

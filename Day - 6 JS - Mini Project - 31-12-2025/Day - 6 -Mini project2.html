@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Inventory System</title>
+</head>
+<body>
+
+<script>
+    // Inventory array (array of objects)
+    let inventory = [];
+
+    // Add product function
+    function addProduct(name, quantity) {
+        inventory.push({ name: name, quantity: quantity });
+        console.log(`Product added: ${name} | Quantity: ${quantity}`);
+        displayInventory();
+    }
+
+    // Remove product by name
+    function removeProduct(name) {
+        let index = inventory.findIndex(product => product.name === name);
+
+        if (index !== -1) {
+            let removed = inventory.splice(index, 1);
+            console.log(`Product removed: ${removed[0].name}`);
+        } else {
+            console.log("Product not found!");
+        }
+        displayInventory();
+    }
+
+    // Display inventory
+    function displayInventory() {
+        if (inventory.length === 0) {
+            console.log("Inventory is empty.");
+        } else {
+            console.log("Current Inventory:");
+            inventory.forEach((product, index) => {
+                console.log(`${index + 1}. ${product.name} - Quantity: ${product.quantity}`);
+            });
+        }
+        console.log("---------------------------");
+    }
+
+    // Sample usage
+    addProduct("Rice", 10);
+    addProduct("Sugar", 5);
+    addProduct("Milk", 8);
+
+    removeProduct("Sugar");
+</script>
+
+</body>
+</html>

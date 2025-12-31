@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentence Transformer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        textarea, button {
+            width: 400px;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        .highlight {
+            font-weight: bold;
+            color: green;
+        }
+        .small {
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🔄 Sentence Transformer</h2>
+
+<textarea id="sentence" rows="4" placeholder="Enter any sentence"></textarea><br>
+
+<button onclick="transformSentence()">Transform</button>
+
+<h3>Results:</h3>
+<p id="capitalized"></p>
+<p id="count"></p>
+<p id="kebab"></p>
+<p id="snake"></p>
+<p id="highlight"></p>
+
+<script>
+function transformSentence() {
+    let input = document.getElementById("sentence").value.trim();
+
+    if (input === "") {
+        alert("Please enter a sentence");
+        return;
+    }
+
+    let words = input.split(/\s+/);
+
+    // Capitalize each word
+    let capitalized = words
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(" ");
+
+    // Word & character count
+    let wordCount = words.length;
+    let charCount = input.replace(/\s/g, "").length;
+
+    // Kebab & Snake case
+    let kebabCase = words.join("-").toLowerCase();
+    let snakeCase = words.join("_").toLowerCase();
+
+    // Longest & shortest words
+    let longest = words.reduce((a, b) => a.length >= b.length ? a : b);
+    let shortest = words.reduce((a, b) => a.length <= b.length ? a : b);
+
+    document.getElementById("capitalized").innerText =
+        "Capitalized: " + capitalized;
+
+    document.getElementById("count").innerText =
+        `Total Words: ${wordCount}, Total Characters: ${charCount}`;
+
+    document.getElementById("kebab").innerText =
+        "Kebab Case: " + kebabCase;
+
+    document.getElementById("snake").innerText =
+        "Snake Case: " + snakeCase;
+
+    document.getElementById("highlight").innerHTML =
+        `Longest Word: <span class="highlight">${longest}</span> | 
+         Shortest Word: <span class="small">${shortest}</span>`;
+}
+</script>
+
+</body>
+</html>

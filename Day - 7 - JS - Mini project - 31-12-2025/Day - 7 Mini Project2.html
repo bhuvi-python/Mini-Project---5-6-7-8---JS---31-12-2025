@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+</head>
+<body>
+
+<script>
+    // Book constructor
+    function Book(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+    }
+
+    // Array to store books
+    let library = [];
+
+    // Add book function
+    function addBook(title, author, year) {
+        let newBook = new Book(title, author, year);
+        library.push(newBook);
+        console.log(`Book added: ${title}`);
+    }
+
+    // Display all books
+    function displayBooks() {
+        if (library.length === 0) {
+            console.log("No books available in the library.");
+            return;
+        }
+
+        console.log("Library Books:");
+        library.forEach((book, index) => {
+            console.log(
+                `${index + 1}. Title: ${book.title}, Author: ${book.author}, Year: ${book.year}`
+            );
+        });
+    }
+
+    // Search book by title
+    function searchBook(title) {
+        let foundBooks = library.filter(
+            book => book.title.toLowerCase().includes(title.toLowerCase())
+        );
+
+        if (foundBooks.length === 0) {
+            console.log("No matching book found.");
+        } else {
+            console.log("Search Results:");
+            foundBooks.forEach(book => {
+                console.log(
+                    `Title: ${book.title}, Author: ${book.author}, Year: ${book.year}`
+                );
+            });
+        }
+    }
+
+    // Sample usage
+    addBook("JavaScript Basics", "John Doe", 2021);
+    addBook("HTML & CSS", "Jane Smith", 2019);
+    addBook("Advanced JavaScript", "Mark Lee", 2022);
+
+    displayBooks();
+    searchBook("javascript");
+</script>
+
+</body>
+</html>

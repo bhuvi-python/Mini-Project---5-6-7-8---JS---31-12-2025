@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+</head>
+<body>
+
+<script>
+    // Array to store employees
+    let employees = [];
+
+    // Add employee
+    function addEmployee(name, role, salary) {
+        employees.push({
+            name: name,
+            role: role,
+            salary: salary
+        });
+        console.log(`Employee added: ${name}`);
+    }
+
+    // Remove employee by name
+    function removeEmployee(name) {
+        let index = employees.findIndex(emp => emp.name === name);
+
+        if (index !== -1) {
+            let removed = employees.splice(index, 1);
+            console.log(`Employee removed: ${removed[0].name}`);
+        } else {
+            console.log("Employee not found!");
+        }
+    }
+
+    // Calculate average salary
+    function calculateAverageSalary() {
+        if (employees.length === 0) {
+            console.log("No employees available.");
+            return;
+        }
+
+        let totalSalary = 0;
+        for (let emp of employees) {
+            totalSalary += emp.salary;
+        }
+
+        let average = totalSalary / employees.length;
+        console.log("Average Salary:", average.toFixed(2));
+    }
+
+    // List unique roles
+    function listRoles() {
+        if (employees.length === 0) {
+            console.log("No employees available.");
+            return;
+        }
+
+        let roles = new Set();
+
+        for (let emp of employees) {
+            roles.add(emp.role);
+        }
+
+        console.log("Company Roles:");
+        roles.forEach(role => console.log(role));
+    }
+
+    // Display all employees
+    function displayEmployees() {
+        console.log("Employee List:");
+        employees.forEach((emp, index) => {
+            console.log(
+                `${index + 1}. ${emp.name} | Role: ${emp.role} | Salary: ${emp.salary}`
+            );
+        });
+        console.log("---------------------------");
+    }
+
+    // Sample usage
+    addEmployee("Ravi", "Developer", 50000);
+    addEmployee("Anita", "Designer", 45000);
+    addEmployee("Suresh", "Developer", 55000);
+
+    displayEmployees();
+    calculateAverageSalary();
+    listRoles();
+
+    removeEmployee("Anita");
+    displayEmployees();
+</script>
+
+</body>
+</html>

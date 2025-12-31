@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>👨‍💼 Employee Management System</h2>
+
+<input type="text" id="name" placeholder="Employee Name"><br>
+<input type="text" id="position" placeholder="Position"><br>
+<input type="number" id="salary" placeholder="Salary"><br><br>
+
+<button onclick="addEmployee()">Add Employee</button>
+<button onclick="increaseSalary()">Increase Salary (10%)</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Salary (₹)</th>
+        </tr>
+    </thead>
+    <tbody id="employeeTable"></tbody>
+</table>
+
+<script>
+    // Constructor function
+    function Employee(name, position, salary) {
+        this.name = name;
+        this.position = position;
+        this.salary = salary;
+
+        this.increaseSalary = function(percent) {
+            this.salary += (this.salary * percent) / 100;
+        };
+    }
+
+    let employees = []; // Array to store employees
+
+    function addEmployee() {
+        let name = document.getElementById("name").value.trim();
+        let position = document.getElementById("position").value.trim();
+        let salary = Number(document.getElementById("salary").value);
+
+        if (name === "" || position === "" || salary <= 0) {
+            alert("Please enter valid employee details");
+            return;
+        }
+
+        let emp = new Employee(name, position, salary);
+        employees.push(emp);
+
+        clearInputs();
+        displayEmployees();
+    }
+
+    function increaseSalary() {
+        employees.forEach(emp => emp.increaseSalary(10));
+        displayEmployees();
+    }
+
+    function displayEmployees() {
+        let table = document.getElementById("employeeTable");
+        table.innerHTML = "";
+
+        employees.forEach(emp => {
+            let row = `
+                <tr>
+                    <td>${emp.name}</td>
+                    <td>${emp.position}</td>
+                    <td>${emp.salary.toFixed(2)}</td>
+                </tr>
+            `;
+            table.innerHTML += row;
+        });
+    }
+
+    function clearInputs() {
+        document.getElementById("name").value = "";
+        document.getElementById("position").value = "";
+        document.getElementById("salary").value = "";
+    }
+</script>
+
+</body>
+</html>

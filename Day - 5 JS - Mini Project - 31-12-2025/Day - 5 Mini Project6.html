@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        ul {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🛒 Shopping Cart System</h2>
+
+<input type="text" id="itemName" placeholder="Item name"><br>
+<input type="number" id="itemPrice" placeholder="Item price"><br><br>
+
+<button onclick="addItem()">Add to Cart</button>
+
+<h3>🧾 Cart Items:</h3>
+<ul id="cart"></ul>
+
+<h3 id="total">Total Price: ₹0</h3>
+
+<script>
+    let cart = []; // Array to store cart items
+
+    function addItem() {
+        let name = document.getElementById("itemName").value.trim();
+        let price = Number(document.getElementById("itemPrice").value);
+
+        if (name === "" || price <= 0) {
+            alert("Please enter valid item details");
+            return;
+        }
+
+        cart.push({ itemName: name, itemPrice: price });
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemPrice").value = "";
+
+        displayCart();
+    }
+
+    function displayCart() {
+        let cartList = document.getElementById("cart");
+        cartList.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach(function(item) {
+            let li = document.createElement("li");
+            li.textContent = `${item.itemName} - ₹${item.itemPrice}`;
+            cartList.appendChild(li);
+
+            total += item.itemPrice;
+        });
+
+        document.getElementById("total").innerText = `Total Price: ₹${total}`;
+    }
+</script>
+
+</body>
+</html>

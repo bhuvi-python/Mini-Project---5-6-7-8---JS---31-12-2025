@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Formatter & Validator</title>
+</head>
+<body>
+
+<h2>Email Formatter & Validator</h2>
+
+<input type="text" id="emailInput" placeholder="Enter your email">
+<br><br>
+
+<button onclick="validateEmail()">Validate Email</button>
+
+<p id="output"></p>
+
+<script>
+    function validateEmail() {
+        let email = document.getElementById("emailInput").value.trim();
+
+        // Email regex pattern
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            alert("Please enter an email address");
+            return;
+        }
+
+        if (!emailRegex.test(email)) {
+            document.getElementById("output").innerHTML =
+                "<span style='color:red'>❌ Invalid Email Format</span>";
+            return;
+        }
+
+        // Extract username and domain
+        let parts = email.split("@");
+        let username = parts[0];
+        let domain = parts[1];
+
+        // Display formatted result
+        document.getElementById("output").innerHTML =
+            "<strong>✅ Valid Email</strong><br>" +
+            "Username: " + username + "<br>" +
+            "Domain: " + domain;
+    }
+</script>
+
+</body>
+</html>

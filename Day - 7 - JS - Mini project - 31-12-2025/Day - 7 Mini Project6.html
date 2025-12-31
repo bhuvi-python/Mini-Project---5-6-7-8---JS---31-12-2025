@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Account Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .box {
+            border: 1px solid #333;
+            padding: 15px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🏦 Bank Account Management</h2>
+
+<div class="box">
+    <input type="text" id="accNo" placeholder="Account Number"><br>
+    <input type="number" id="amount" placeholder="Enter Amount"><br><br>
+
+    <button onclick="depositMoney()">Deposit</button>
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <h3 id="balance">Balance: ₹0</h3>
+</div>
+
+<script>
+    // Constructor function
+    function BankAccount(accountNumber, balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+
+        this.deposit = function(amount) {
+            this.balance += amount;
+        };
+
+        this.withdraw = function(amount) {
+            if (amount > this.balance) {
+                alert("❌ Insufficient balance");
+            } else {
+                this.balance -= amount;
+            }
+        };
+    }
+
+    // Create account object
+    let account = new BankAccount("ACC1001", 0);
+
+    function depositMoney() {
+        let amount = Number(document.getElementById("amount").value);
+        if (amount <= 0) {
+            alert("Enter a valid amount");
+            return;
+        }
+        account.deposit(amount);
+        updateBalance();
+    }
+
+    function withdrawMoney() {
+        let amount = Number(document.getElementById("amount").value);
+        if (amount <= 0) {
+            alert("Enter a valid amount");
+            return;
+        }
+        account.withdraw(amount);
+        updateBalance();
+    }
+
+    function updateBalance() {
+        document.getElementById("balance").innerText =
+            "Balance: ₹" + account.balance;
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grocery Shopping List</title>
+</head>
+<body>
+
+<script>
+    let groceryList = [];
+    let choice;
+
+    do {
+        choice = prompt(
+            "Grocery Shopping List\n\n" +
+            "1. Add Item\n" +
+            "2. View Items\n" +
+            "3. Remove Item\n" +
+            "4. Exit\n\n" +
+            "Enter your choice (1-4):"
+        );
+
+        switch (choice) {
+            case "1":
+                let item = prompt("Enter item name to add:");
+                if (item !== "") {
+                    groceryList.push(item);
+                    alert(item + " added successfully!");
+                }
+                break;
+
+            case "2":
+                if (groceryList.length === 0) {
+                    alert("Your grocery list is empty.");
+                } else {
+                    alert("Grocery Items:\n" + groceryList.join(", "));
+                }
+                break;
+
+            case "3":
+                let removeItem = prompt("Enter item name to remove:");
+                let index = groceryList.indexOf(removeItem);
+
+                if (index !== -1) {
+                    groceryList.splice(index, 1);
+                    alert(removeItem + " removed successfully!");
+                } else {
+                    alert("Item not found in the list.");
+                }
+                break;
+
+            case "4":
+                document.write("<h2>Final Grocery List</h2>");
+
+                if (groceryList.length === 0) {
+                    document.write("No items in the list.");
+                } else {
+                    for (let i = 0; i < groceryList.length; i++) {
+                        document.write((i + 1) + ". " + groceryList[i] + "<br>");
+                    }
+                }
+                break;
+
+            default:
+                alert("Invalid choice! Please enter 1-4.");
+        }
+
+    } while (choice !== "4");
+</script>
+
+</body>
+</html>
+

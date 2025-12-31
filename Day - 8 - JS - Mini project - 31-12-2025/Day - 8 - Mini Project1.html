@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Username Generator</title>
+</head>
+<body>
+
+<h2>Username Generator</h2>
+
+<label>First Name:</label>
+<input type="text" id="firstName"><br><br>
+
+<label>Last Name:</label>
+<input type="text" id="lastName"><br><br>
+
+<button onclick="generateUsername()">Generate Username</button>
+
+<p id="output"></p>
+
+<script>
+    function generateUsername() {
+        let firstName = document.getElementById("firstName").value.trim();
+        let lastName = document.getElementById("lastName").value.trim();
+
+        if (firstName === "" || lastName === "") {
+            alert("Please enter both first and last name");
+            return;
+        }
+
+        let firstPart = firstName.substring(0, 3).toLowerCase();
+        let lastPart = lastName.substring(0, 3).toLowerCase();
+
+        let randomNum = Math.floor(Math.random() * 900) + 100;
+
+        let username = firstPart + lastPart + randomNum;
+
+        document.getElementById("output").innerText =
+            "Generated Username: " + username;
+    }
+</script>
+
+</body>
+</html>

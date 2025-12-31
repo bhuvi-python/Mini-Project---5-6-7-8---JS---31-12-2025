@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Palindrome Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🔁 Palindrome Checker</h2>
+
+<input type="text" id="textInput" placeholder="Enter word or sentence">
+<br><br>
+
+<button onclick="checkPalindrome()">Check</button>
+
+<h3 id="result"></h3>
+
+<script>
+    function checkPalindrome() {
+        let input = document.getElementById("textInput").value;
+
+        // Remove spaces and special characters, convert to lowercase
+        let cleanedString = input
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+
+        let reversedString = cleanedString.split("").reverse().join("");
+
+        if (cleanedString === "") {
+            alert("Please enter a valid word or sentence");
+            return;
+        }
+
+        if (cleanedString === reversedString) {
+            document.getElementById("result").innerText = "✅ Palindrome";
+        } else {
+            document.getElementById("result").innerText = "❌ Not a Palindrome";
+        }
+    }
+</script>
+
+</body>
+</html>

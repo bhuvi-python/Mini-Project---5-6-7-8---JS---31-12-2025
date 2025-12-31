@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record Management System</title>
+</head>
+<body>
+
+<script>
+    // Array of student objects
+    let students = [
+        { name: "Asha", age: 20, marks: 85 },
+        { name: "Ravi", age: 21, marks: 72 },
+        { name: "Kiran", age: 19, marks: 90 },
+        { name: "Meena", age: 20, marks: 78 }
+    ];
+
+    let totalMarks = 0;
+
+    console.log("Student Records:");
+
+    // Loop through students
+    for (let i = 0; i < students.length; i++) {
+        let student = students[i];
+
+        console.log(
+            `${i + 1}. Name: ${student.name}, Age: ${student.age}, Marks: ${student.marks}`
+        );
+
+        totalMarks += student.marks;
+    }
+
+    // Calculate average marks
+    let averageMarks = totalMarks / students.length;
+
+    console.log("-----------------------------");
+    console.log("Class Average Marks:", averageMarks.toFixed(2));
+</script>
+
+</body>
+</html>

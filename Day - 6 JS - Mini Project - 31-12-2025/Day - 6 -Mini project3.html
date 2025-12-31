@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Book Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📚 Library Book Tracker</h2>
+
+<input type="text" id="bookTitle" placeholder="Enter book title">
+<br>
+
+<button onclick="borrowBook()">Borrow Book</button>
+<button onclick="returnBook()">Return Book</button>
+<button onclick="showBorrowedBooks()">Show Borrowed Books</button>
+
+<h3 id="output"></h3>
+
+<script>
+    // Array of book objects
+    let books = [
+        { title: "Harry Potter", author: "J.K. Rowling", isBorrowed: false },
+        { title: "The Alchemist", author: "Paulo Coelho", isBorrowed: false },
+        { title: "Atomic Habits", author: "James Clear", isBorrowed: false }
+    ];
+
+    function borrowBook() {
+        let title = document.getElementById("bookTitle").value.trim();
+        let book = books.find(b => b.title === title);
+
+        if (!book) {
+            alert("Book not found");
+            return;
+        }
+
+        if (book.isBorrowed) {
+            alert("Book already borrowed");
+        } else {
+            book.isBorrowed = true;
+            alert("📖 Book borrowed successfully");
+        }
+    }
+
+    function returnBook() {
+        let title = document.getElementById("bookTitle").value.trim();
+        let book = books.find(b => b.title === title);
+
+        if (!book) {
+            alert("Book not found");
+            return;
+        }
+
+        if (!book.isBorrowed) {
+            alert("Book was not borrowed");
+        } else {
+            book.isBorrowed = false;
+            alert("✅ Book returned successfully");
+        }
+    }
+
+    function showBorrowedBooks() {
+        let borrowed = books.filter(b => b.isBorrowed);
+
+        if (borrowed.length === 0) {
+            document.getElementById("output").innerText = "No books are currently borrowed.";
+            return;
+        }
+
+        let result = "📚 Borrowed Books:\n\n";
+        borrowed.forEach(b => {
+            result += `${b.title} by ${b.author}\n`;
+        });
+
+        document.getElementById("output").innerText = result;
+    }
+</script>
+
+</body>
+</html>
+

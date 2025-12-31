@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 15px;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🛒 Shopping Cart System</h2>
+
+<input type="text" id="itemName" placeholder="Item Name"><br>
+<input type="number" id="itemPrice" placeholder="Item Price"><br><br>
+
+<button onclick="addItem()">Add Item</button>
+<button onclick="removeItem()">Remove Item</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Price (₹)</th>
+        </tr>
+    </thead>
+    <tbody id="cartTable"></tbody>
+</table>
+
+<h3 id="total">Total Price: ₹0</h3>
+
+<script>
+    let cart = []; // Array to store cart items
+
+    function addItem() {
+        let name = document.getElementById("itemName").value.trim();
+        let price = Number(document.getElementById("itemPrice").value);
+
+        if (name === "" || price <= 0) {
+            alert("Enter valid item details");
+            return;
+        }
+
+        cart.push({ name, price });
+        clearInputs();
+        displayCart();
+    }
+
+    function removeItem() {
+        let name = document.getElementById("itemName").value.trim();
+        let index = cart.findIndex(item => item.name === name);
+
+        if (index === -1) {
+            alert("Item not found");
+            return;
+        }
+
+        cart.splice(index, 1);
+        clearInputs();
+        displayCart();
+    }
+
+    function displayCart() {
+        let table = document.getElementById("cartTable");
+        table.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach(item => {
+            total += item.price;
+            table.innerHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.price}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("total").innerText = "Total Price: ₹" + total;
+    }
+
+    function clearInputs() {
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemPrice").value = "";
+    }
+</script>
+
+</body>
+</html>

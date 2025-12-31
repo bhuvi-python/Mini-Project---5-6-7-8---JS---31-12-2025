@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+</head>
+<body>
+
+<script>
+    // User Input
+    let sub1 = Number(prompt("Enter marks for Subject 1:"));
+    let sub2 = Number(prompt("Enter marks for Subject 2:"));
+    let sub3 = Number(prompt("Enter marks for Subject 3:"));
+    let sub4 = Number(prompt("Enter marks for Subject 4:"));
+    let sub5 = Number(prompt("Enter marks for Subject 5:"));
+
+    // Total and Average
+    let total = sub1 + sub2 + sub3 + sub4 + sub5;
+    let average = total / 5;
+
+    let grade;
+
+    // Grade Calculation
+    if (average >= 90) {
+        grade = "A";
+    } else if (average >= 75) {
+        grade = "B";
+    } else if (average >= 50) {
+        grade = "C";
+    } else {
+        grade = "F";
+    }
+
+    // Display Result
+    document.write("<h2>Student Grade Report</h2>");
+    document.write("Total Marks: " + total + "<br>");
+    document.write("Average Marks: " + average.toFixed(2) + "<br>");
+    document.write("Grade: " + grade);
+</script>
+
+</body>
+</html>

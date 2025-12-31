@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill Splitting Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🧾 Bill Splitting Calculator</h2>
+
+<label>Total Bill Amount:</label><br>
+<input type="number" id="bill" placeholder="Enter bill amount"><br>
+
+<label>Number of People:</label><br>
+<input type="number" id="people" placeholder="Enter number of people"><br>
+
+<label>Tip Percentage:</label><br>
+<input type="number" id="tipPercent" placeholder="Enter tip %"><br><br>
+
+<button onclick="splitBill()">Calculate</button>
+
+<h3 id="output"></h3>
+
+<script>
+    function calculateTip(bill, tipPercent) {
+        return (bill * tipPercent) / 100;
+    }
+
+    function calculateTotal(bill, tip) {
+        return bill + tip;
+    }
+
+    function splitBill() {
+        let bill = Number(document.getElementById("bill").value);
+        let people = Number(document.getElementById("people").value);
+        let tipPercent = Number(document.getElementById("tipPercent").value);
+
+        if (bill <= 0 || people <= 0 || tipPercent < 0) {
+            alert("Please enter valid values");
+            return;
+        }
+
+        let tip = calculateTip(bill, tipPercent);
+        let total = calculateTotal(bill, tip);
+        let perPerson = total / people;
+
+        document.getElementById("output").innerHTML = `
+            Tip Amount: ₹${tip.toFixed(2)} <br>
+            Total Bill: ₹${total.toFixed(2)} <br>
+            Each Person Pays: ₹${perPerson.toFixed(2)}
+        `;
+    }
+</script>
+
+</body>
+</html>

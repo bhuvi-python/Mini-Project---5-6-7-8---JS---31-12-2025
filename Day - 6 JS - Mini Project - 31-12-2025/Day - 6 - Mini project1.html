@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🎬 Movie Booking System</h2>
+
+<input type="text" id="movieInput" placeholder="Enter movie name">
+<br><br>
+
+<button onclick="bookMovie()">Book Ticket</button>
+
+<h3 id="result"></h3>
+
+<script>
+    // Array to store available movies
+    let movies = ["Avatar", "Inception", "Titanic", "Jawan", "Interstellar"];
+
+    function bookMovie() {
+        let movieName = document.getElementById("movieInput").value.trim();
+
+        if (movieName === "") {
+            alert("Please enter a movie name");
+            return;
+        }
+
+        if (movies.includes(movieName)) {
+            document.getElementById("result").innerText = "🎟️ Ticket booked";
+        } else {
+            document.getElementById("result").innerText = "❌ Movie not available";
+        }
+    }
+</script>
+
+</body>
+</html>

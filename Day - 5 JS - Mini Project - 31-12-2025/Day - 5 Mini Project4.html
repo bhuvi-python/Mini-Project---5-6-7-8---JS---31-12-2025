@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Console To-Do List</title>
+</head>
+<body>
+
+<script>
+    // Task array
+    let tasks = [];
+
+    // Add a task
+    function addTask(taskName) {
+        tasks.push(taskName);
+        console.log("Task added:", taskName);
+    }
+
+    // View all tasks
+    function viewTasks() {
+        if (tasks.length === 0) {
+            console.log("No tasks available.");
+        } else {
+            console.log("To-Do List:");
+            for (let i = 0; i < tasks.length; i++) {
+                console.log(i + " : " + tasks[i]);
+            }
+        }
+    }
+
+    // Delete task by index
+    function deleteTask(index) {
+        if (index >= 0 && index < tasks.length) {
+            let removed = tasks.splice(index, 1);
+            console.log("Task removed:", removed[0]);
+        } else {
+            console.log("Invalid index!");
+        }
+    }
+
+    // Sample usage
+    addTask("Learn JavaScript");
+    addTask("Practice coding");
+    viewTasks();
+    deleteTask(0);
+    viewTasks();
+</script>
+
+</body>
+</html>

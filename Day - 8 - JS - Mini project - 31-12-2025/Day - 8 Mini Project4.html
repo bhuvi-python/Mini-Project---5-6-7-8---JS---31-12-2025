@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Word Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        textarea, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📝 Word Counter</h2>
+
+<textarea id="sentence" rows="4" placeholder="Enter a sentence"></textarea>
+<br><br>
+
+<button onclick="countWords()">Count Words</button>
+
+<h3 id="result"></h3>
+
+<script>
+    function countWords() {
+        let text = document.getElementById("sentence").value.trim();
+
+        if (text === "") {
+            document.getElementById("result").innerText = "Word Count: 0";
+            return;
+        }
+
+        // Split sentence by spaces and count words
+        let words = text.split(/\s+/);
+        document.getElementById("result").innerText =
+            "Word Count: " + words.length;
+    }
+</script>
+
+</body>
+</html>
